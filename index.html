@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial,sans-serif;
+    margin-top:120px;
+    background:white;
+}
+
+.logo{
+    font-size:72px;
+    font-weight:bold;
+}
+
+.search{
+    margin-top:30px;
+}
+
+input{
+    width:500px;
+    max-width:80%;
+    padding:15px;
+    border-radius:30px;
+    border:1px solid #ccc;
+    font-size:20px;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#f1f1f1;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:50px;
+    font-size:28px;
+    color:red;
+    font-weight:bold;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+<span style="color:#4285F4;">G</span>
+<span style="color:#DB4437;">o</span>
+<span style="color:#F4B400;">o</span>
+<span style="color:#4285F4;">g</span>
+<span style="color:#0F9D58;">l</span>
+<span style="color:#DB4437;">e</span>
+</div>
+
+<div class="search">
+<input type="text" id="searchBox" placeholder="検索してみてください">
+<br>
+<button onclick="fakeSearch()">Google 検索</button>
+</div>
+
+<div class="result" id="result"></div>
+
+<script>
+function fakeSearch(){
+
+    const text = document.getElementById("searchBox").value;
+
+    document.querySelector(".search").style.display = "none";
+
+    const result = document.getElementById("result");
+
+    result.innerHTML = `
+    あなたは<br><br>
+    「${text}」<br><br>
+    と検索しました。<br><br>
+
+    実はこれは偽サイトです。<br>
+
+    入力した情報は見られている可能性があります。<br><br>
+
+    QRコードやURLを確認しましょう！
+    `;
+
+    result.style.display = "block";
+}
+</script>
+
+</body>
+</html>
